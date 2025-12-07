@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StressDetect - AI-Powered Stress Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>StressDetect</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="nav-buttons" id="navButtons">
+                <a href="login.html" class="btn-nav-secondary">Sign In</a>
+                <a href="signup.html" class="btn-nav-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Detect Stress in Your Voice</h1>
+            <p class="hero-subtitle">Advanced AI-powered analysis to understand your emotional state through speech patterns</p>
+            <div class="hero-buttons">
+                <a href="dashboard.html" class="btn-primary btn-large">Try Now</a>
+                <a href="#how-it-works" class="btn-secondary btn-large">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <div class="card-icon"><i class="fas fa-microphone"></i></div>
+                <div class="card-text">Record Audio</div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                <div class="card-text">Instant Analysis</div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="card-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="card-text">Get Results</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Why Choose StressDetect?</h2>
+            <p>Powerful features designed for accurate stress detection</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3>AI-Powered</h3>
+                <p>Machine learning model trained on thousands of voice samples for accurate detection</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-zap"></i></div>
+                <h3>Real-Time</h3>
+                <p>Get instant stress analysis results in seconds, not minutes</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-microphone"></i></div>
+                <h3>Easy Recording</h3>
+                <p>Record directly from your browser or upload existing audio files</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3>Detailed Analytics</h3>
+                <p>Get comprehensive stress metrics and probability distributions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                <h3>Secure & Private</h3>
+                <p>Your data is encrypted and never stored without permission</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Mobile Ready</h3>
+                <p>Works seamlessly on desktop, tablet, and mobile devices</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Simple 3-step process to analyze your stress levels</p>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Record or Upload</h3>
+                <p>Record your voice directly or upload an audio file in any format</p>
+                <div class="step-icon"><i class="fas fa-upload"></i></div>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>AI Analysis</h3>
+                <p>Our AI extracts 64 acoustic features and analyzes stress patterns</p>
+                <div class="step-icon"><i class="fas fa-cogs"></i></div>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Results</h3>
+                <p>Receive detailed stress level report with recommendations</p>
+                <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">4000+</div>
+            <div class="stat-label">Training Samples</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">82%</div>
+            <div class="stat-label">Accuracy Rate</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">64</div>
+            <div class="stat-label">Audio Features</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Stress Levels</div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>About StressDetect</h2>
+            <p>StressDetect is an innovative platform that uses advanced machine learning to detect stress levels from voice analysis. Our system analyzes acoustic features like pitch, energy, frequency, and speech patterns to provide accurate stress detection.</p>
+            <div class="about-features">
+                <div class="about-item">
+                    <span class="check">✓</span>
+                    <span>Trained on Urdu Emotional Speech Dataset</span>
+                </div>
+                <div class="about-item">
+                    <span class="check">✓</span>
+                    <span>Advanced Random Forest ML Model</span>
+                </div>
+                <div class="about-item">
+                    <span class="check">✓</span>
+                    <span>Real-time Processing</span>
+                </div>
+                <div class="about-item">
+                    <span class="check">✓</span>
+                    <span>Comprehensive Feature Extraction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <h2>Ready to Analyze Your Stress?</h2>
+        <p>Start using StressDetect today and get instant insights into your stress levels</p>
+        <a href="dashboard.html" class="btn-primary btn-large">Get Started Now</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>StressDetect</h4>
+                <p>AI-powered stress detection through voice analysis</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StressDetect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Update navbar based on auth state
+        function updateNavbar() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            const navButtons = document.getElementById('navButtons');
+            
+            if (token && user) {
+                const userData = JSON.parse(user);
+                navButtons.innerHTML = `
+                    <span class="nav-username">${userData.username}</span>
+                    <button class="btn-nav-secondary" onclick="logout()">Logout</button>
+                `;
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+        
+        window.addEventListener('DOMContentLoaded', updateNavbar);
+    </script>
+</body>
+</html>

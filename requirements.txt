@@ -1,0 +1,29 @@
+# Web Framework
+Flask>=3.1.0
+Flask-CORS>=4.0.0
+Flask-SQLAlchemy>=3.0.0
+werkzeug>=3.1.0
+PyJWT>=2.8.0
+
+# Database
+PyMySQL>=1.1.0
+
+# Data Processing & ML
+numpy>=2.0.0
+scipy>=1.14.0
+scikit-learn>=1.7.0
+pandas>=2.2.0
+matplotlib>=3.10.0
+
+# Audio Processing (LIBROSA - Core for feature extraction)
+librosa>=0.10.0
+soundfile>=0.12.0
+pydub>=0.25.1
+audioread>=3.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.32.0
+
+# Speech Recognition (Optional - for Whisper integration)
+openai-whisper>=20231117

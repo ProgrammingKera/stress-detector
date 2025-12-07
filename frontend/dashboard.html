@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - StressDetect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🎙️</span>
+                <span>StressDetect</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-buttons" id="navButtons">
+                <a href="index.html" class="btn-nav-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD CONTAINER -->
+    <div class="container" style="margin-top: 40px;">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Stress Analysis Dashboard</h1>
+            <p style="color: #cbd5e1; font-size: 1.1rem;">Upload or record audio to analyze stress levels</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+            <!-- UPLOAD SECTION -->
+            <section class="upload-section">
+                <div class="upload-card" style="display: flex; flex-direction: column; height: 100%;">
+                    <h2>🎙️ Upload Audio</h2>
+                    <div class="upload-area" id="uploadArea" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Drag & Drop Audio File</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="audioInput" accept=".wav,.mp3,.ogg,.m4a" hidden>
+                    </div>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <p id="fileName"></p>
+                        <button class="btn btn-secondary" onclick="clearFile()">Clear</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECORDING SECTION -->
+            <section class="upload-section">
+                <div class="upload-card" style="display: flex; flex-direction: column; height: 100%;">
+                    <h2>🎤 Record Audio</h2>
+                    <div style="flex: 1; padding: 40px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                        <button class="btn btn-primary" id="recordBtn" onclick="startRecording()" style="width: 100%; margin-bottom: 15px;">🔴 Start Recording</button>
+                        <button class="btn btn-danger" id="stopBtn" onclick="stopRecording()" style="display: none; width: 100%; margin-bottom: 15px;">⏹️ Stop Recording</button>
+                        <div class="recording-status" id="recordingStatus" style="display: none; text-align: center; margin-top: 20px;">
+                            <div style="display: inline-block; width: 12px; height: 12px; background: #ef4444; border-radius: 50%; animation: pulse 1s infinite; margin-right: 10px;"></div>
+                            <span style="color: #cbd5e1;">Recording...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ANALYZE BUTTON -->
+        <section class="button-section" style="text-align: center; margin-bottom: 40px;">
+            <button class="btn btn-primary" id="analyzeBtn" onclick="analyzeAudio()" disabled style="padding: 16px 60px; font-size: 1.1rem;">
+                <span class="spinner" id="spinner" style="display: none;"></span>
+                ⚡ Analyze Stress Level
+            </button>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <!-- Stress Level Card -->
+            <div class="result-card stress-card" id="stressCard">
+                <h3>Stress Level</h3>
+                <div class="stress-level" id="stressLevel"></div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+                <p class="confidence-text" id="confidenceText"></p>
+            </div>
+
+            <!-- Probabilities Chart -->
+            <div class="result-card">
+                <h3>Stress Probabilities</h3>
+                <div class="probability-chart">
+                    <div class="probability-item">
+                        <label>Low Stress</label>
+                        <div class="probability-bar">
+                            <div class="probability-fill low" id="probLow"></div>
+                        </div>
+                        <span class="probability-value" id="probLowValue">0%</span>
+                    </div>
+                    <div class="probability-item">
+                        <label>Medium Stress</label>
+                        <div class="probability-bar">
+                            <div class="probability-fill medium" id="probMedium"></div>
+                        </div>
+                        <span class="probability-value" id="probMediumValue">0%</span>
+                    </div>
+                    <div class="probability-item">
+                        <label>High Stress</label>
+                        <div class="probability-bar">
+                            <div class="probability-fill high" id="probHigh"></div>
+                        </div>
+                        <span class="probability-value" id="probHighValue">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interpretation Card -->
+            <div class="result-card interpretation-card">
+                <h3>Interpretation & Recommendations</h3>
+                <div id="interpretationContent"></div>
+            </div>
+
+            <!-- Features Card -->
+            <div class="result-card features-card">
+                <h3>Extracted Acoustic Features</h3>
+                <div class="features-grid" id="featuresGrid"></div>
+            </div>
+        </section>
+
+        <!-- ERROR SECTION -->
+        <section class="error-section" id="errorSection" style="display: none;">
+            <div class="error-card">
+                <h3>⚠️ Error</h3>
+                <p id="errorMessage"></p>
+                <button class="btn btn-secondary" onclick="clearError()">Dismiss</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 60px;">
+        <p>&copy; 2024 StressDetect. All rights reserved.</p>
+    </footer>
+
+    <style>
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(239, 68, 68, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        // Update navbar based on auth state
+        function updateNavbar() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            const navButtons = document.getElementById('navButtons');
+            
+            if (token && user) {
+                const userData = JSON.parse(user);
+                navButtons.innerHTML = `
+                    <span class="nav-username">👤 ${userData.username}</span>
+                    <button class="btn-nav-secondary" onclick="logout()">Logout</button>
+                `;
+            } else {
+                // Redirect to login if not authenticated
+                window.location.href = 'login.html';
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+        
+        window.addEventListener('DOMContentLoaded', updateNavbar);
+    </script>
+</body>
+</html>
